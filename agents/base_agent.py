@@ -1,0 +1,7 @@
+from abc import ABC, abstractmethod
+
+class BaseAgent(ABC):
+
+    @abstractmethod
+    def execute(self, task: str) -> str:
+        pass
