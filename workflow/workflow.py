@@ -1,6 +1,7 @@
 from agents.planner_agent import PlannerAgent
 from agents.executor_agent import ExecutorAgent 
 from agents.reviewer_agent import ReviewerAgent
+from utils.logger import log
 
 class Workflow:
 
@@ -10,11 +11,16 @@ class Workflow:
         executor = ExecutorAgent()
         reviewer = ReviewerAgent()
 
+
+        log("Planner started ")
+        
         plan = planner.execute(query)
 
         print("PLAN")
         print(plan)
 
+        log("Planner completed")
+        
         result = executor.execute(query)
 
         print("EXECUTION")
